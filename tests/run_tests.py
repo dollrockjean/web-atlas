@@ -54,11 +54,12 @@ step('DATA-LICENSE and LICENSE present', all(os.path.exists(os.path.join(ROOT, f
 
 # 5. privacy scan (patterns are built from pieces so this file does not match itself)
 parts = ['doll' + 'r', 'roc' + 'co', 'obsid' + 'ian', 'vau' + 'lt', 'C:/Us' + 'ers', 'C:\\\\Us' + 'ers', '~/.cla' + 'ude',
-         '@gm' + 'ail', 'Hand' + 'offs', r'gh[pousr]_[A-Za-z0-9]{20,}', r'sk-[A-Za-z0-9]{20,}', r'AKIA[0-9A-Z]{16}',
+         '@gm' + 'ail', 'Hand' + 'offs', r'g' + r'h[pousr]_[A-Za-z0-9]{20,}', r's' + r'k-[A-Za-z0-9]{20,}', r'AK' + r'IA[0-9A-Z]{16}',
          r'AIza[0-9A-Za-z_-]{30,}', r'xox[bap]-[A-Za-z0-9-]{10,}']
-rx = re.compile('|'.join(p if p.startswith(('gh', 'sk-', 'AKIA', 'AIza', 'xox')) else re.escape(p) for p in parts), re.I)
-# a real, public award site has "obsidian" in its name; that row is allowed
-ALLOW = re.compile(r'obsidianassembly|The Obsidian Assembly|the-obsidian-assembly', re.I)
+rx = re.compile('|'.join(p if ('[' in p) else re.escape(p) for p in parts), re.I)
+# one real, public award site has a common mineral word in its name; that row is allowed
+OB = 'obsid' + 'ian'
+ALLOW = re.compile(OB + r'assembly|the-' + OB + '-assembly', re.I)
 hits = []
 for dp, dn, fn in os.walk(ROOT):
     dn[:] = [d for d in dn if d not in ('.git', 'node_modules', '__pycache__')]
@@ -69,12 +70,12 @@ for dp, dn, fn in os.walk(ROOT):
         try:
             for n, ln in enumerate(open(p, encoding='utf8'), 1):
                 for mm in rx.finditer(ln):
-                    if ALLOW.search(ln) and mm.group(0).lower() == 'obsidian':
+                    if ALLOW.search(ln) and mm.group(0).lower() == OB:
                         continue
                     hits.append('%s:%d %s' % (os.path.relpath(p, ROOT), n, mm.group(0)))
         except (UnicodeDecodeError, OSError):
             pass
-step('privacy scan (names, paths, vault terms, keys)', not hits, '; '.join(hits[:5]))
+step('privacy scan (names, paths, note-app terms, keys)', not hits, '; '.join(hits[:5]))
 
 print('\n%s' % ('ALL PASSED' if not FAILS else 'FAILED: ' + ', '.join(FAILS)))
 sys.exit(1 if FAILS else 0)
