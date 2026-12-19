@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import Hero3D from '../components/Hero3D.jsx';
+// For page transitions add in <head>: import { ClientRouter } from 'astro:transitions'; <ClientRouter />
+// (re-run initMotion on 'astro:page-load' if you do; see README)
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starter</title>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true"><span class="loader__bar"></span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="nav">
+      <a href="#top" class="nav__logo">Studio</a>
+      <nav aria-label="Primary"><a href="#work">Work</a> <a href="#about">About</a> <a href="#contact">Contact</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <Hero3D client:visible />
+        <h1 class="hero__title" data-split>Motion that feels designed, not decorated.</h1>
+        <p class="hero__lede">Astro, GSAP, Lenis and a lazy react-three-fiber island.</p>
+      </section>
+      <section class="section" id="work">
+        <h2>Work</h2>
+        <div class="scrub-box" data-scrub aria-hidden="true"></div>
+        <p>This box scales and rotates as you scroll.</p>
+      </section>
+      <section class="section" id="about">
+        <h2>About</h2>
+        <p>System-ui font stack; swap in a self-hosted @font-face when ready.</p>
+      </section>
+      <section class="section" id="contact">
+        <h2>Contact</h2>
+        <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+      </section>
+    </main>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

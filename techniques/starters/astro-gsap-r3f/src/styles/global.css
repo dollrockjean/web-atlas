@@ -1,0 +1,53 @@
+/* Fonts: no external requests. To self-host, add @font-face with
+   src: url('/fonts/Your.woff2') and font-display: swap, then put it first in --font. */
+:root {
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: oklch(15% 0.02 270);
+  --fg: oklch(95% 0.01 270);
+  --muted: oklch(70% 0.02 270);
+  --accent: oklch(72% 0.19 35);
+  --step-0: clamp(1rem, 0.93rem + 0.35vw, 1.2rem);
+  --step-2: clamp(1.6rem, 1.2rem + 2vw, 2.8rem);
+  --step-5: clamp(2.6rem, 1.2rem + 7vw, 8rem);
+  --gutter: clamp(1rem, 4vw, 4rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: var(--step-0)/1.5 var(--font); }
+h1, h2, p { margin: 0; text-wrap: balance; }
+a { color: inherit; }
+
+.nav { position: fixed; inset: 0 0 auto 0; display: flex; justify-content: space-between; padding: 1rem var(--gutter); z-index: 5; mix-blend-mode: difference; }
+.nav a { text-decoration: none; margin-inline-start: 1rem; }
+
+.hero { min-height: 100svh; display: grid; align-content: center; gap: 1.5rem; padding: var(--gutter); }
+.hero__title { font-size: var(--step-5); line-height: 1; letter-spacing: -0.03em; max-width: 16ch; }
+.hero__lede { color: var(--muted); max-width: 40ch; }
+.split-line { overflow: hidden; }          /* line mask */
+.split-line > * { display: block; }
+
+.section { min-height: 100svh; display: grid; align-content: center; gap: 2rem; padding: var(--gutter); border-top: 1px solid oklch(100% 0 0 / 0.1); }
+.section h2 { font-size: var(--step-2); color: var(--accent); }
+.scrub-box { width: min(60vw, 24rem); aspect-ratio: 1; background: linear-gradient(135deg, var(--accent), oklch(60% 0.2 280)); border-radius: 1rem; }
+
+.grain { position: fixed; inset: -50%; pointer-events: none; z-index: 20; opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Loader is a non-blocking overlay: content is already painted beneath it (LCP unaffected),
+   it never gates rendering and fades itself out via CSS even if JS fails. */
+.loader { position: fixed; inset: 0; z-index: 30; background: var(--bg); pointer-events: none; animation: loader-out .5s ease 1.2s forwards; }
+.loader__bar { position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; animation: loader-bar 1.1s ease forwards; }
+@keyframes loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+  .grain { opacity: 0.04; }
+}
+
+/* Hero3D: static poster sits behind the canvas so there is no empty box before hydration */
+.hero3d { position: absolute; inset: 0; z-index: -1; }
+.hero3d__poster { position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, var(--accent), oklch(40% 0.15 280) 35%, transparent 60%); opacity: 0.7; }
+.hero3d canvas { position: absolute; inset: 0; }
+.hero { position: relative; }

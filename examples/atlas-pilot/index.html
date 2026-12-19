@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longwave: quiet games you find by listening</title>
+<meta name="description" content="Longwave is a three-person studio making quiet, atmospheric games. Tune in to Salt Choir, Undertow Hours and Fen Lantern.">
+<link rel="canonical" href="https://longwave.example/">
+<meta name="theme-color" content="#140708">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Longwave: quiet games you find by listening">
+<meta property="og:description" content="Three people in a boathouse. Three games, each first heard as a voice in the static.">
+<meta property="og:image" content="https://longwave.example/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Longwave","url":"https://longwave.example/","description":"A three-person studio making quiet, atmospheric games (design pilot, fictional)."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="world" aria-hidden="true">
+  <div class="chart-wrap"><!--CHART--></div>
+  <div class="fog fog-a"></div><div class="fog fog-b"></div>
+  <div class="lampglow"></div>
+  <svg class="bearing"><line x1="0" y1="0" x2="0" y2="0"/></svg>
+  <canvas class="static"></canvas>
+</div>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Longwave, back to the top">Longwave</a>
+  <nav aria-label="Main">
+    <a href="#boathouse">Boathouse</a>
+    <a href="#letter">Radio letter</a>
+  </nav>
+  <button class="sound" type="button" aria-pressed="false"><span class="sound-dot" aria-hidden="true"></span><span class="sound-label">Sound off</span></button>
+</header>
+
+<aside class="log" aria-label="Station log">
+  <p class="log-h">Log</p>
+  <ol>
+    <li><button type="button" data-go="0"><span class="log-f">88.1</span><span class="log-name">Salt Choir</span><span class="log-mark" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-go="1"><span class="log-f">94.3</span><span class="log-name">Undertow Hours</span><span class="log-mark" aria-hidden="true"></span></button></li>
+    <li><button type="button" data-go="2"><span class="log-f">102.7</span><span class="log-name">Fen Lantern</span><span class="log-mark" aria-hidden="true"></span></button></li>
+  </ol>
+</aside>
+
+<main id="main">
+  <section class="hero" id="top">
+    <h1 class="wordmark">Longwave</h1>
+    <div class="hero-foot">
+      <p class="lede">Quiet games you find by listening.</p>
+      <p class="sub">Three people in a boathouse. Three games, each first heard as a voice in the static. Scroll to turn the dial.</p>
+      <a class="btn" href="#salt-choir">Tune in <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <section class="station s1" id="salt-choir" data-f="88.1" data-light="l-salt" data-lamp="#8fa6b8" aria-labelledby="t-salt">
+    <div class="st-in">
+      <p class="freq" aria-hidden="true">88.1</p>
+      <div class="st-copy">
+        <h2 id="t-salt" class="st-title"><span class="vh">88.1: </span>Salt Choir</h2>
+        <p class="premise">A keeper on a basalt headland logs the weather, trims the lamp, and starts to hear singing in the fog. The choir knows her name.</p>
+        <dl class="meta"><div><dt>Kind</dt><dd>Folk horror, one long night</dd></div><div><dt>Length</dt><dd>About four hours</dd></div><div><dt>Light</dt><dd>Fl(3) 20s 24M</dd></div></dl>
+        <a class="btn ghost" href="#letter">Hear it first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="plate">
+        <picture><source type="image/avif" srcset="/plates/salt-choir-720.avif 720w, /plates/salt-choir-1344.avif 1344w" sizes="(min-width: 900px) 56vw, 92vw"><img src="/plates/salt-choir-1344.webp" srcset="/plates/salt-choir-720.webp 720w, /plates/salt-choir-1344.webp 1344w" sizes="(min-width: 900px) 56vw, 92vw" width="1344" height="756" alt="A stone lighthouse on a black headland at night, its beam lost in fog, pale figures standing on the water." loading="lazy" decoding="async"></picture>
+        <span class="lamp" aria-hidden="true"></span>
+        <figcaption>Plate I. The headland, 02:10.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="station s2" id="undertow-hours" data-f="94.3" data-light="l-under" data-lamp="#e0a84a" aria-labelledby="t-under">
+    <div class="st-in">
+      <p class="freq" aria-hidden="true">94.3</p>
+      <div class="st-copy">
+        <h2 id="t-under" class="st-title"><span class="vh">94.3: </span>Undertow Hours</h2>
+        <p class="premise">The last ferry leaves at 23:40 and does not arrive. Walk the decks, talk to nine passengers, and work out which of them has made this crossing before.</p>
+        <dl class="meta"><div><dt>Kind</dt><dd>Slow mystery in real time</dd></div><div><dt>Length</dt><dd>One crossing, about three hours</dd></div><div><dt>Light</dt><dd>Q(6)+LFl 15s</dd></div></dl>
+        <a class="btn ghost" href="#letter">Hear it first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="plate">
+        <picture><source type="image/avif" srcset="/plates/undertow-hours-720.avif 720w, /plates/undertow-hours-1344.avif 1344w" sizes="(min-width: 900px) 56vw, 92vw"><img src="/plates/undertow-hours-1344.webp" srcset="/plates/undertow-hours-720.webp 720w, /plates/undertow-hours-1344.webp 1344w" sizes="(min-width: 900px) 56vw, 92vw" width="1344" height="756" alt="A small ferry with lit windows crossing a flat black sea at night, no shore in sight." loading="lazy" decoding="async"></picture>
+        <span class="lamp" aria-hidden="true"></span>
+        <figcaption>Plate II. Mid-channel, 00:52.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="station s3" id="fen-lantern" data-f="102.7" data-light="l-fen" data-lamp="#d8b04a" aria-labelledby="t-fen">
+    <div class="st-in">
+      <p class="freq" aria-hidden="true">102.7</p>
+      <div class="st-copy">
+        <h2 id="t-fen" class="st-title"><span class="vh">102.7: </span>Fen Lantern</h2>
+        <p class="premise">The village flooded in spring and nobody came back for the lantern. Carry it house to house through the marsh, and the houses remember who lived in them.</p>
+        <dl class="meta"><div><dt>Kind</dt><dd>Walking story for a rainy evening</dd></div><div><dt>Length</dt><dd>About ninety minutes</dd></div><div><dt>Light</dt><dd>Iso 4s 6M</dd></div></dl>
+        <a class="btn ghost" href="#letter">Hear it first <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="plate">
+        <picture><source type="image/avif" srcset="/plates/fen-lantern-720.avif 720w, /plates/fen-lantern-1344.avif 1344w" sizes="(min-width: 900px) 70vw, 92vw"><img src="/plates/fen-lantern-1344.webp" srcset="/plates/fen-lantern-720.webp 720w, /plates/fen-lantern-1344.webp 1344w" sizes="(min-width: 900px) 70vw, 92vw" width="1344" height="756" alt="A child in a yellow raincoat wading through a flooded marsh village at dusk, carrying a glowing lantern." loading="lazy" decoding="async"></picture>
+        <span class="lamp" aria-hidden="true"></span>
+        <figcaption>Plate III. The fen, after the spring tide.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="boathouse" id="boathouse" aria-labelledby="t-boat">
+    <h2 id="t-boat" class="sec-title">The boathouse</h2>
+    <div class="boat-body">
+      <p class="boat-lede">We work out of an old lifeboat house at the end of a coast road. There are three of us.</p>
+      <p>Every game starts the same way: a radio left on overnight, a recording, a voice we cannot place. Then we build the place the voice came from, slowly, until you can walk around in it.</p>
+      <p>We make short games, we finish them, and we add nothing that would keep you playing longer than the story wants.</p>
+    </div>
+    <ul class="crew" aria-label="The studio">
+      <li><span class="crew-n">Ines Varga</span><span class="crew-r">sound and code</span></li>
+      <li><span class="crew-n">Tom Arlo</span><span class="crew-r">art and light</span></li>
+      <li><span class="crew-n">Mae Kerrigan</span><span class="crew-r">words</span></li>
+    </ul>
+  </section>
+
+  <section class="letter" id="letter" aria-labelledby="t-letter">
+    <h2 id="t-letter" class="sec-title">The radio letter</h2>
+    <p class="letter-lede">Four letters a year, sent when a game has something to say. Nothing in between.</p>
+    <form class="signup" novalidate>
+      <label for="email">Your email</label>
+      <div class="signup-row">
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@harbour.net" aria-describedby="email-msg">
+        <button class="btn" type="submit">Sign the log</button>
+      </div>
+      <p id="email-msg" class="signup-msg" role="status"></p>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <p class="foot-sign">Longwave. Signing off at 108.0.</p>
+    <p class="contact">Write to the boathouse: <a href="mailto:hello@longwave.example">hello@longwave.example</a></p>
+    <p class="legend">Longwave Sound and approaches. Soundings in fathoms. Lights and radio stations shown in magenta. Not to be used for navigation.</p>
+    <p>A Web Atlas design pilot. Longwave, its people and its games are fictional; the plates are generated art. <a href="/credits.html">Credits</a></p>
+  </footer>
+</main>
+
+<div class="dial" aria-hidden="true">
+  <div class="dial-scale"></div>
+  <div class="needle"></div>
+  <p class="readout"><span class="ro-f">76.0</span><span class="ro-u">MHz</span><span class="ro-s">static</span></p>
+</div>
+<p class="vh" aria-live="polite" id="tuned"></p>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

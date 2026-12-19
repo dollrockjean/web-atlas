@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "title": "Design System: Longwave",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Oxblood Ground", "canonical": "#140708", "tonalRamp": ["#140708", "#200c0d", "#2e1315", "#4a2224", "#6d3335", "#a9867e", "#cfa79e", "#f2dcd4"] },
+      "land": { "role": "neutral", "displayName": "Chart Land", "canonical": "#200c0d", "tonalRamp": ["#140708", "#1a0a0b", "#200c0d", "#2a1012", "#361618", "#4a2224", "#5a2a2c", "#6d3335"] },
+      "chart-ink": { "role": "neutral", "displayName": "Chart Ink", "canonical": "#6d3335", "tonalRamp": ["#2e1315", "#3d1b1d", "#4a2224", "#5a2a2c", "#6d3335", "#85484a", "#a06060", "#c08a86"] },
+      "chart-faint": { "role": "neutral", "displayName": "Chart Faint", "canonical": "#4a2224", "tonalRamp": ["#140708", "#200c0d", "#2e1315", "#3a191b", "#4a2224", "#5a2a2c", "#6d3335", "#85484a"] },
+      "text": { "role": "neutral", "displayName": "Rose Bone", "canonical": "#f2dcd4", "tonalRamp": ["#6d3335", "#a9867e", "#cfa79e", "#dcbdb4", "#e6cac2", "#f2dcd4", "#f6e6e0", "#faf1ed"] },
+      "muted": { "role": "neutral", "displayName": "Muted Rose", "canonical": "#cfa79e", "tonalRamp": ["#4a2224", "#6d3335", "#85605a", "#a9867e", "#cfa79e", "#dcbdb4", "#e8d0c9", "#f2dcd4"] },
+      "signal": { "role": "primary", "displayName": "Signal Rose", "canonical": "#ff5c7a", "tonalRamp": ["#3d0f19", "#6e1a2c", "#9c2540", "#c22e4c", "#ff5c7a", "#ff7d94", "#ffa3b3", "#ffd0d9"] },
+      "signal-deep": { "role": "primary", "displayName": "Deep Signal", "canonical": "#c22e4c", "tonalRamp": ["#2a0a10", "#4d1220", "#731a2f", "#9c2540", "#c22e4c", "#e04565", "#ff5c7a", "#ff8ea3"] },
+      "signal-hover": { "role": "primary", "displayName": "Signal Hover", "canonical": "#ff7d94", "tonalRamp": ["#6e1a2c", "#9c2540", "#c22e4c", "#ff5c7a", "#ff7d94", "#ff9aac", "#ffb8c4", "#ffd7de"] },
+      "lamp-red": { "role": "tertiary", "displayName": "Lamp Red", "canonical": "#b0162e", "tonalRamp": ["#2a050b", "#480a14", "#650e1e", "#830f26", "#b0162e", "#cc2f46", "#e0606f", "#f09aa3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Section titles and wordmark; Anybody uppercase, wide." },
+      "frequency": { "displayName": "Frequency", "purpose": "Outlined station numerals, the largest type on the page." },
+      "headline": { "displayName": "Headline", "purpose": "Hero lede." },
+      "title": { "displayName": "Title", "purpose": "Boathouse and letter ledes, button labels, crew names." },
+      "body": { "displayName": "Body", "purpose": "Reading text, 38-56ch." },
+      "label": { "displayName": "Label", "purpose": "Nav, meta, captions, readout status." }
+    },
+    "shadows": [
+      { "name": "ghost-ring", "value": "inset 0 0 0 1px #cfa79e", "purpose": "Ghost button border; the only box-shadow in the build." }
+    ],
+    "motion": [
+      { "name": "dur-fast", "value": "180ms", "purpose": "Hover and color transitions." },
+      { "name": "dur-base", "value": "420ms", "purpose": "Chart light on/off, log marks." },
+      { "name": "dur-slow", "value": "1100ms", "purpose": "Plate scale settle and static fade." },
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Arrivals." },
+      { "name": "ease-tune", "value": "cubic-bezier(.65, 0, .35, 1)", "purpose": "Tuning movement." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "899px" },
+      { "name": "log-names", "value": "1239px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action beside the lede (Tune in, Wishlist, Join).",
+      "html": "<a class=\"ds-btn\" href=\"#\">Tune in</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #ff5c7a; color: #140708; font: 700 1.05rem 'Anybody', 'Arial Narrow', sans-serif; font-stretch: 112%; letter-spacing: .02em; text-decoration: none; transition: background-color 180ms, transform 180ms cubic-bezier(.16,1,.3,1); } .ds-btn:hover { background: #ff7d94; } .ds-btn:active { transform: scale(.97); } .ds-btn:focus-visible { outline: 2px solid #ff5c7a; outline-offset: 4px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action with an inset muted ring.",
+      "html": "<a class=\"ds-ghost\" href=\"#\">Credits</a>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: transparent; color: #f2dcd4; font: 700 1.05rem 'Anybody', 'Arial Narrow', sans-serif; font-stretch: 112%; text-decoration: none; box-shadow: inset 0 0 0 1px #cfa79e; transition: box-shadow 180ms, background-color 180ms; } .ds-ghost:hover { box-shadow: inset 0 0 0 1px #f2dcd4; background: rgb(242 220 212 / .06); } .ds-ghost:focus-visible { outline: 2px solid #ff5c7a; outline-offset: 4px; }"
+    },
+    {
+      "name": "Sound Toggle",
+      "kind": "button",
+      "refersTo": "sound-toggle",
+      "description": "Opt-in sound switch in the header.",
+      "html": "<button class=\"ds-sound\" aria-pressed=\"false\"><span class=\"ds-dot\"></span>Sound off</button>",
+      "css": ".ds-sound { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid #6d3335; border-radius: 999px; background: rgb(20 7 8 / .6); color: #f2dcd4; font: 500 .86rem 'Atkinson', system-ui, sans-serif; cursor: pointer; transition: border-color 180ms; } .ds-sound:hover { border-color: #cfa79e; } .ds-sound:focus-visible { outline: 2px solid #ff5c7a; outline-offset: 4px; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #cfa79e; } .ds-sound[aria-pressed='true'] .ds-dot { background: #ff5c7a; border-color: #ff5c7a; }"
+    },
+    {
+      "name": "Signup Input",
+      "kind": "input",
+      "refersTo": "signup-input",
+      "description": "Radio letter email field.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\" aria-label=\"Email\">",
+      "css": ".ds-input { min-height: 52px; padding: 0 18px; background: rgb(20 7 8 / .7); color: #f2dcd4; border: 1px solid #cfa79e; border-radius: 999px; font: inherit; transition: border-color 180ms; } .ds-input::placeholder { color: #a9867e; } .ds-input:hover { border-color: #f2dcd4; } .ds-input[aria-invalid='true'] { border-color: #ff5c7a; } .ds-input:focus-visible { outline: 2px solid #ff5c7a; outline-offset: 4px; }"
+    },
+    {
+      "name": "Dial Readout",
+      "kind": "custom",
+      "description": "Ruled scale, needle and large frequency readout fixed at the bottom.",
+      "html": "<div class=\"ds-dial\"><div class=\"ds-scale\"><i></i><i class=\"mj\"></i><i></i><i></i><i class=\"mj\"></i><span class=\"ds-needle\"></span></div><p class=\"ds-readout\"><span class=\"ds-f\">88.1</span><span class=\"ds-u\">MHz</span></p></div>",
+      "css": ".ds-dial { position: relative; height: 96px; border-top: 1px solid #6d3335; background: linear-gradient(to top, rgb(20 7 8 / .96), rgb(20 7 8 / .78)); } .ds-scale { position: absolute; left: 20px; right: 20px; top: 0; height: 30px; display: flex; justify-content: space-between; } .ds-scale i { width: 1px; height: 8px; background: #6d3335; } .ds-scale i.mj { height: 14px; background: #cfa79e; } .ds-needle { position: absolute; top: 0; left: 40%; width: 2px; height: 34px; background: #ff5c7a; } .ds-readout { position: absolute; left: 20px; bottom: 10px; margin: 0; display: flex; align-items: baseline; gap: 10px; } .ds-f { font: 800 2.7rem/1 'Anybody', 'Arial Narrow', sans-serif; font-stretch: 110%; font-variant-numeric: tabular-nums; color: #ff5c7a; } .ds-u { color: #cfa79e; font: 400 .86rem 'Atkinson', system-ui, sans-serif; }"
+    },
+    {
+      "name": "Station Frequency",
+      "kind": "custom",
+      "description": "Outlined frequency numerals, the signature wayfinding type.",
+      "html": "<p class=\"ds-freq\">88.1</p>",
+      "css": ".ds-freq { margin: 0; font: 800 6rem/.8 'Anybody', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px #ff5c7a; }"
+    },
+    {
+      "name": "Station Log Item",
+      "kind": "nav",
+      "description": "Frequency button with a rule that lengthens and lights when the station has been heard.",
+      "html": "<ol class=\"ds-log\"><li><button class=\"ds-log-b heard\"><span class=\"ds-log-f\">88.1</span><span>Salt Choir</span><span class=\"ds-log-mark\"></span></button></li></ol>",
+      "css": ".ds-log { list-style: none; margin: 0; padding: 0; display: flex; border-left: 1px solid #6d3335; } .ds-log-b { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; cursor: pointer; color: #cfa79e; font: 400 .86rem 'Atkinson', system-ui, sans-serif; transition: color 180ms; } .ds-log-b:hover { color: #f2dcd4; } .ds-log-b:focus-visible { outline: 2px solid #ff5c7a; outline-offset: 0; } .ds-log-f { font: 600 .9rem 'Anybody', 'Arial Narrow', sans-serif; font-variant-numeric: tabular-nums; color: #ff5c7a; } .ds-log-mark { width: 14px; height: 1px; background: #6d3335; margin-left: 4px; } .ds-log-b.heard .ds-log-mark { background: #ff5c7a; width: 22px; }"
+    },
+    {
+      "name": "Demo Chip",
+      "kind": "chip",
+      "refersTo": "demo-chip",
+      "description": "Marks placeholder wishlist links as a demo.",
+      "html": "<span class=\"ds-demo\">Demo</span>",
+      "css": ".ds-demo { font: 500 .7rem 'Atkinson', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #cfa79e; padding: 2px 6px; border: 1px solid #6d3335; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Chart",
+    "overview": "An Admiralty coastal chart read under a red night-bridge lamp. The page is oxblood-black paper (#140708) printed with dim rose linework; games are charted lights, each with a radio frequency, and scrolling tunes a dial through them. Everything is annotation on the chart: soundings, leader lines, ruled scales, hairline rules. Only a locked station resolves into true colour, as its plate, so colour is an event rather than a baseline.",
+    "keyCharacteristics": [
+      "Single-hue world: oxblood ground, rose ink, one hot signal rose.",
+      "No cards or boxes; hairline rules (1px) and ruled scales do the structuring.",
+      "Anybody variable width is the expressive axis: stretched at rest, normal width when a station locks.",
+      "Frequency numerals are the largest type and carry wayfinding.",
+      "Everything readable with motion, sound and WebGL off."
+    ],
+    "rules": [
+      { "name": "The One Live Colour Rule", "body": "Signal Rose marks only what is live or tuned (lit light, readout, needle, logged station, primary action). Anything inert uses Chart Ink or Muted Rose.", "section": "colors" },
+      { "name": "The Lamp Rule", "body": "Plates are red-lamped (multiply #b0162e) until locked; true colour appears only at lock.", "section": "colors" },
+      { "name": "The Still Plane Rule", "body": "Only rear layers (fog, static, chart parallax) drift; the reading plane holds still. The bearing line is the one fast edge.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the palette to the ten hexes in the frontmatter; reach for Chart Ink and Muted Rose before adding a new tone.",
+      "Do reserve Signal Rose (#ff5c7a) for live or tuned states.",
+      "Do use 999px pills for interactive controls and 1px hairlines (Chart Faint or Chart Ink) for structure.",
+      "Do set frequency numerals as the largest type, outlined, in tabular figures.",
+      "Do keep all content readable under prefers-reduced-motion: stations shown locked and in sequence, no static, no smooth scroll.",
+      "Do keep touch targets at 44px minimum."
+    ],
+    "donts": [
+      "Don't put content in cards or boxed panels; annotate the chart instead.",
+      "Don't add drop shadows or glows to the reading plane.",
+      "Don't introduce a second accent hue; colour beyond the rose family appears only inside plates at lock.",
+      "Don't move the reading plane; only fog, static and chart parallax drift."
+    ]
+  }
+}
